@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>山海辨妖录 · 卷外 · 夜半婴啼（AR）</title>
+<link rel="stylesheet" href="css/ar.css">
+</head>
+<body>
+
+<!-- 现实画面：后置摄像头 -->
+<video id="cam" playsinline muted autoplay></video>
+<div id="nocam" class="hidden"></div>
+
+<!-- 挂在现实方向上的东西（线索、兽） -->
+<div id="world"></div>
+
+<!-- 烛照时的黑暗与灯光 -->
+<canvas id="dark" class="hidden"></canvas>
+
+<!-- 循声时屏幕边缘的声纹 -->
+<div id="ripple-l" class="ripple"></div>
+<div id="ripple-r" class="ripple"></div>
+<div id="ripple-b" class="ripple"></div>
+
+<!-- 画圈 -->
+<canvas id="ink"></canvas>
+
+<!-- 顶部提示 -->
+<div id="hud" class="hidden">
+  <div id="hud-title"></div>
+  <div id="hud-tip"></div>
+</div>
+<div id="aim" class="hidden"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="prog" cx="50" cy="50" r="44"/></svg></div>
+
+<!-- 收到的字卡 -->
+<div id="cards"></div>
+
+<!-- 白泽说话 -->
+<div id="dialog" class="hidden">
+  <img src="assets/baize.png" alt="">
+  <div class="box"><div class="who">白泽</div><div class="text"></div><div class="next">轻点继续 ▸</div></div>
+</div>
+
+<!-- 标题 -->
+<section id="title" class="page">
+  <div class="seal">卷外</div>
+  <h1>山海辨妖录</h1>
+  <h2>夜半婴啼</h2>
+  <p class="sub">把《山海经》里的异兽，找进你的房间</p>
+  <ul class="tips">
+    <li>戴上耳机</li>
+    <li>竖着举起手机</li>
+    <li>在屋里慢慢转身</li>
+  </ul>
+  <button id="btn-start" class="btn">开 卷</button>
+  <p class="fine" id="env-note"></p>
+</section>
+
+<!-- 辨名 -->
+<section id="judge" class="page hidden">
+  <h3>翻开残卷，它叫什么？</h3>
+  <div class="got"></div>
+  <div class="list"></div>
+  <div class="ink">墨 <b></b></div>
+</section>
+
+<!-- 现身前 -->
+<section id="reveal" class="page hidden">
+  <h3>叫对了名字，它就藏不住了</h3>
+  <p id="reveal-how"></p>
+  <button id="btn-xr" class="btn">让它现身</button>
+  <button id="btn-flat" class="btn ghost hidden">不用 AR，直接现身</button>
+</section>
+
+<!-- AR 里的提示层（dom-overlay） -->
+<div id="xr-ui" class="hidden">
+  <div class="tip"></div>
+  <canvas id="xr-ink"></canvas>
+  <button id="xr-exit" class="btn small ghost">退出</button>
+</div>
+
+<!-- 结局：辨妖录一页 -->
+<section id="end" class="page hidden">
+  <div class="leaf">
+    <div class="leaf-head"><span>山海辨妖录</span><span>卷外</span></div>
+    <img src="assets/beast/paoxiao.png" alt="狍鸮">
+    <div class="leaf-name">狍 鸮</div>
+    <p class="leaf-jing">其状如羊身人面，其目在腋下，虎齿人爪，其音如婴儿，名曰狍鸮，是食人。<small>——《山海经·北山经》</small></p>
+    <p class="leaf-where"></p>
+    <div class="stamp">收</div>
+  </div>
+  <div class="row">
+    <button id="btn-again" class="btn">再玩一次</button>
+    <a class="btn ghost" href="https://guimengqian.github.io/shanhai-bianyaolu/" target="_blank" rel="noopener">玩正篇</a>
+  </div>
+</section>
+
+<div id="toast" class="hidden"></div>
+
+<script src="js/look.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/xr.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
